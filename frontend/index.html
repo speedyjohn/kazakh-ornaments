@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <title>Kazakh Ornaments</title>
+    <meta
+      name="description"
+      content="Grows Kazakh felt ornaments from ram's horns and saves them as SVG, in colour or as lines for a cutter."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23d1281f' d='M0 0h16v16H0z'/%3E%3Cpath fill='none' stroke='%23f8f7f4' stroke-width='2' d='M8 15V5M8 5C6 1 2 3 2.5 6.500s4 3 3.500 .5M8 5c2-4 6-2 5.500 1.500s-4 3-3.500 .5'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Kazakh <span>Ornaments</span></h1>
+        <p>Grown from ram's horns, cut from two felts at once.</p>
+      </header>
+
+      <section id="work" aria-label="Ornament" aria-busy="true">
+        <div id="stage"></div>
+        <p id="message" role="status"></p>
+        <div id="under">
+          <ul id="names"></ul>
+          <fieldset id="twins">
+            <legend>Two from one cut</legend>
+            <div class="choices">
+              <label><input type="radio" name="twin" value="false" /><span>First</span></label>
+              <label><input type="radio" name="twin" value="true" /><span>Second</span></label>
+            </div>
+            <p>Both felts are cut together. Swap the pieces and nothing is left over.</p>
+          </fieldset>
+        </div>
+      </section>
+
+      <button id="fresh" type="button" class="primary" aria-keyshortcuts="Space">New ornament</button>
+
+      <form id="controls">
+        <fieldset>
+          <legend>Shape</legend>
+          <div class="choices">
+            <label><input type="radio" name="layout" value="rug" /><span>Rug</span></label>
+            <label><input type="radio" name="layout" value="medallion" /><span>Medallion</span></label>
+            <label><input type="radio" name="layout" value="border" /><span>Border</span></label>
+            <label><input type="radio" name="layout" value="pattern" /><span>Pattern</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Horns</legend>
+          <div class="choices">
+            <label><input type="radio" name="cut" value="round" /><span>Round</span></label>
+            <label><input type="radio" name="cut" value="broken" /><span>Broken</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="details">
+          <legend>Detail</legend>
+          <div class="choices">
+            <label><input type="radio" name="detail" value="bold" /><span>Bold</span></label>
+            <label><input type="radio" name="detail" value="medium" /><span>Medium</span></label>
+            <label><input type="radio" name="detail" value="fine" /><span>Fine</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="counts">
+          <legend>Medallions</legend>
+          <div class="stepper">
+            <button type="button" id="fewer" aria-label="Fewer">-</button>
+            <output id="count"></output>
+            <button type="button" id="more" aria-label="More">+</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Felts</legend>
+          <div id="palettes" class="choices"></div>
+        </fieldset>
+
+        <fieldset id="files">
+          <legend>Save as SVG</legend>
+          <label id="size">
+            Width
+            <input id="width" type="number" min="2" max="1000" step="any" value="100" inputmode="decimal" />
+            cm
+          </label>
+          <p id="width-error" role="alert"></p>
+          <a id="save-felt" download>In colour</a>
+          <a id="save-lines" download>Cutting lines</a>
+        </fieldset>
+      </form>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
